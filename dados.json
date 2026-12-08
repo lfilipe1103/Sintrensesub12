@@ -1,5 +1,5 @@
 {
-  "ultimaAtualizacao": "07/12/2026 11:51",
+  "ultimaAtualizacao": "08/12/2026 13:13",
   "sintrenseA": {
     "posicao": "4",
     "equipa": "Sintrense",
@@ -101,14 +101,20 @@
     "posicao": "8",
     "equipa": "Sintrense B",
     "pontos": "10",
-    "jogos": "6",
+    "jogos": "7",
     "vitorias": "3",
     "empates": "1",
-    "derrotas": "2",
-    "golosMarcados": "31",
-    "golosSofridos": "24",
-    "diferenca": "+7",
+    "derrotas": "3",
+    "golosMarcados": "33",
+    "golosSofridos": "27",
+    "diferenca": "+6",
     "ultimosResultados": [
+      {
+        "data": "2026-12-08",
+        "casa": "Sintrense B",
+        "resultado": "2-3",
+        "fora": "Malveira da Serra"
+      },
       {
         "data": "2026-12-05",
         "casa": "Sintrense B",
@@ -132,19 +138,13 @@
         "casa": "CD Mafra",
         "resultado": "0-7",
         "fora": "Sintrense B"
-      },
-      {
-        "data": "2026-10-31",
-        "casa": "Sintrense B",
-        "resultado": "4-5",
-        "fora": "Sp. Lourel"
       }
     ],
     "proximoJogo": {
-      "data": "2026-12-08",
+      "data": "2026-12-12",
       "hora": "12:00",
-      "casa": "Sintrense B",
-      "fora": "Malveira da Serra B"
+      "casa": "1º Dezembro",
+      "fora": "Sintrense B"
     },
     "top5": [
       {
@@ -169,8 +169,8 @@
       },
       {
         "posicao": "5",
-        "equipa": "Outurela B",
-        "pontos": "12"
+        "equipa": "Malveira da Serra B",
+        "pontos": "14"
       }
     ],
     "ultimoResultado": {
@@ -180,18 +180,18 @@
       "fora": "At. Malveira B"
     },
     "jogoSeguinte": {
-      "data": "2026-12-12",
-      "hora": "12:00",
-      "casa": "1º Dezembro",
-      "fora": "Sintrense B"
+      "data": "2026-12-19",
+      "hora": "09:00",
+      "casa": "Sintrense B",
+      "fora": "Arsenal 72"
     },
-    "forma": "VEDVD",
+    "forma": "DVEDV",
     "ultimos5": {
       "vitorias": 2,
       "empates": 1,
       "derrotas": 2,
-      "golosMarcados": 25,
-      "golosSofridos": 21
+      "golosMarcados": 23,
+      "golosSofridos": 19
     }
   }
 }
