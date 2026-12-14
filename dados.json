@@ -1,17 +1,23 @@
 {
-  "ultimaAtualizacao": "08/12/2026 13:13",
+  "ultimaAtualizacao": "14/12/2026 15:24",
   "sintrenseA": {
     "posicao": "4",
     "equipa": "Sintrense",
-    "pontos": "15",
-    "jogos": "8",
+    "pontos": "16",
+    "jogos": "9",
     "vitorias": "5",
-    "empates": "0",
+    "empates": "1",
     "derrotas": "3",
-    "golosMarcados": "46",
-    "golosSofridos": "21",
+    "golosMarcados": "49",
+    "golosSofridos": "24",
     "diferenca": "+25",
     "ultimosResultados": [
+      {
+        "data": "2026-12-12",
+        "casa": "Sintrense",
+        "resultado": "3-3",
+        "fora": "Bless Academy"
+      },
       {
         "data": "2026-12-05",
         "casa": "Mem Martins SC",
@@ -35,80 +41,80 @@
         "casa": "Sintrense",
         "resultado": "1-5",
         "fora": "Malveira da Serra"
-      },
-      {
-        "data": "2026-11-07",
-        "casa": "Sintrense",
-        "resultado": "13-1",
-        "fora": "CD Belas"
       }
     ],
     "proximoJogo": {
-      "data": "2026-12-12",
-      "hora": "09:00",
-      "casa": "Sintrense",
-      "fora": "Bless Academy"
-    },
-    "top5": [
-      {
-        "posicao": "1",
-        "equipa": "Estoril Praia B",
-        "pontos": "19"
-      },
-      {
-        "posicao": "2",
-        "equipa": "Malveira da Serra C",
-        "pontos": "18"
-      },
-      {
-        "posicao": "3",
-        "equipa": "Est. Amadora B",
-        "pontos": "15"
-      },
-      {
-        "posicao": "4",
-        "equipa": "Sintrense",
-        "pontos": "15"
-      },
-      {
-        "posicao": "5",
-        "equipa": "União Mercês",
-        "pontos": "14"
-      }
-    ],
-    "ultimoResultado": {
-      "data": "",
-      "casa": "Mem Martins SC",
-      "resultado": "1-8",
-      "fora": "Sintrense"
-    },
-    "jogoSeguinte": {
       "data": "2026-12-19",
       "hora": "10:30",
       "casa": "EF Belém Estádio Restelo D",
       "fora": "Sintrense"
     },
-    "forma": "VVDDV",
+    "top5": [
+      {
+        "posicao": "1",
+        "equipa": "Malveira da Serra C",
+        "pontos": "21"
+      },
+      {
+        "posicao": "2",
+        "equipa": "Estoril Praia B",
+        "pontos": "19"
+      },
+      {
+        "posicao": "3",
+        "equipa": "Est. Amadora B",
+        "pontos": "18"
+      },
+      {
+        "posicao": "4",
+        "equipa": "Sintrense",
+        "pontos": "16"
+      },
+      {
+        "posicao": "5",
+        "equipa": "EF Belém Estádio Restelo D",
+        "pontos": "16"
+      }
+    ],
+    "ultimoResultado": {
+      "data": "",
+      "casa": "Sintrense",
+      "resultado": "3-3",
+      "fora": "Bless Academy"
+    },
+    "jogoSeguinte": {
+      "data": "2027-01-09",
+      "hora": "09:00",
+      "casa": "Sintrense",
+      "fora": "Real SC"
+    },
+    "forma": "EVVDD",
     "ultimos5": {
-      "vitorias": 3,
-      "empates": 0,
+      "vitorias": 2,
+      "empates": 1,
       "derrotas": 2,
-      "golosMarcados": 27,
-      "golosSofridos": 13
+      "golosMarcados": 17,
+      "golosSofridos": 15
     }
   },
   "sintrenseB": {
     "posicao": "8",
     "equipa": "Sintrense B",
-    "pontos": "10",
-    "jogos": "7",
+    "pontos": "11",
+    "jogos": "8",
     "vitorias": "3",
-    "empates": "1",
+    "empates": "2",
     "derrotas": "3",
-    "golosMarcados": "33",
-    "golosSofridos": "27",
+    "golosMarcados": "35",
+    "golosSofridos": "29",
     "diferenca": "+6",
     "ultimosResultados": [
+      {
+        "data": "2026-12-12",
+        "casa": "1º Dezembro",
+        "resultado": "2-2",
+        "fora": "Sintrense B"
+      },
       {
         "data": "2026-12-08",
         "casa": "Sintrense B",
@@ -132,66 +138,60 @@
         "casa": "Algés",
         "resultado": "13-1",
         "fora": "Sintrense B"
-      },
-      {
-        "data": "2026-11-07",
-        "casa": "CD Mafra",
-        "resultado": "0-7",
-        "fora": "Sintrense B"
       }
     ],
     "proximoJogo": {
-      "data": "2026-12-12",
-      "hora": "12:00",
-      "casa": "1º Dezembro",
-      "fora": "Sintrense B"
-    },
-    "top5": [
-      {
-        "posicao": "1",
-        "equipa": "Algés B",
-        "pontos": "24"
-      },
-      {
-        "posicao": "2",
-        "equipa": "1º Dezembro",
-        "pontos": "21"
-      },
-      {
-        "posicao": "3",
-        "equipa": "Sp. Lourel",
-        "pontos": "16"
-      },
-      {
-        "posicao": "4",
-        "equipa": "Vila Verde",
-        "pontos": "15"
-      },
-      {
-        "posicao": "5",
-        "equipa": "Malveira da Serra B",
-        "pontos": "14"
-      }
-    ],
-    "ultimoResultado": {
-      "data": "",
-      "casa": "Sintrense B",
-      "resultado": "10-0",
-      "fora": "At. Malveira B"
-    },
-    "jogoSeguinte": {
       "data": "2026-12-19",
       "hora": "09:00",
       "casa": "Sintrense B",
       "fora": "Arsenal 72"
     },
-    "forma": "DVEDV",
+    "top5": [
+      {
+        "posicao": "1",
+        "equipa": "Algés B",
+        "pontos": "27"
+      },
+      {
+        "posicao": "2",
+        "equipa": "1º Dezembro",
+        "pontos": "22"
+      },
+      {
+        "posicao": "3",
+        "equipa": "Vila Verde",
+        "pontos": "18"
+      },
+      {
+        "posicao": "4",
+        "equipa": "Malveira da Serra B",
+        "pontos": "17"
+      },
+      {
+        "posicao": "5",
+        "equipa": "Sp. Lourel",
+        "pontos": "16"
+      }
+    ],
+    "ultimoResultado": {
+      "data": "",
+      "casa": "1º Dezembro",
+      "resultado": "2-2",
+      "fora": "Sintrense B"
+    },
+    "jogoSeguinte": {
+      "data": "2027-01-09",
+      "hora": "10:30",
+      "casa": "Vila Verde",
+      "fora": "Sintrense B"
+    },
+    "forma": "EDVED",
     "ultimos5": {
-      "vitorias": 2,
-      "empates": 1,
+      "vitorias": 1,
+      "empates": 2,
       "derrotas": 2,
-      "golosMarcados": 23,
-      "golosSofridos": 19
+      "golosMarcados": 18,
+      "golosSofridos": 21
     }
   }
 }
