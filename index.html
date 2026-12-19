@@ -1,461 +1,915 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SU Sintrense • Portal do Atleta</title>
-  <link rel="icon" type="image/png" href="logo_sintrense.png">
-  <link rel="apple-touch-icon" href="logo_sintrense.png">
-  <meta name="theme-color" content="#070e1c">
-  <style>
-    :root {
-      --bg-deep: #050a14;
-      --bg-grad: #0c1c3a;
-      --card: rgba(13, 27, 54, 0.92);
-      --card-inner: #081224;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-gold: rgba(250, 204, 21, 0.32);
-      --gold: #facc15;
-      --gold-soft: rgba(250, 204, 21, 0.12);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --green: #22c55e;
-      --red: #ef4444;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sintrense Sub-12 — Painel Oficial</title>
+
+<link rel="icon" href="logo.ico">
+<link rel="apple-touch-icon" href="logo.ico">
+<meta name="theme-color" content="#003B7A">
+
+<style>
+:root{
+    --azul-principal: #0057B8;
+    --azul-escuro: #002B5C;
+    --azul-noite: #081833;
+    --amarelo-clube: #FFD100;
+    --amarelo-suave: #FEF9C3;
+    --fundo-pagina: #e8eef5;
+    --texto-principal: #0f172a;
+    --texto-secundario: #64748b;
+    --borda-suave: #e2e8f0;
+    --verde: #16a34a;
+    --vermelho: #dc2626;
+    --amarelo-empate: #eab308;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    background: linear-gradient(180deg, #dde6f2 0%, var(--fundo-pagina) 300px);
+    color: var(--texto-principal);
+    padding-bottom: 40px;
+    line-height: 1.45;
+}
+
+header{
+    background: linear-gradient(145deg, var(--azul-principal) 0%, var(--azul-escuro) 100%);
+    color: white;
+    text-align: center;
+    padding: 30px 20px 26px;
+    border-bottom: 4px solid var(--amarelo-clube);
+    box-shadow: 0 8px 25px rgba(0, 43, 92, 0.22);
+    position: relative;
+}
+
+.logo{
+    width: 88px;
+    height: 88px;
+    background: white;
+    border-radius: 50%;
+    padding: 8px;
+    margin-bottom: 12px;
+    object-fit: contain;
+    border: 3px solid rgba(255, 209, 0, 0.7);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+header h1{
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.update{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: #e2e8f0;
+}
+
+.nav-equipas{
+    position: sticky;
+    top: 10px;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    max-width: 680px;
+    margin: 16px auto 6px;
+    padding: 0 15px;
+}
+
+.nav-btn{
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    color: var(--azul-escuro);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    padding: 12px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    transition: all 0.2s ease;
+}
+
+.nav-btn:hover{
+    background: var(--azul-principal);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 87, 184, 0.25);
+}
+
+.container{
+    max-width: 680px;
+    margin: auto;
+    padding: 12px 15px;
+}
+
+.card{
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    margin-bottom: 28px;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
+}
+
+.card-a{
+    border-top: 6px solid var(--azul-principal);
+}
+
+.card-b{
+    border-top: 6px solid var(--amarelo-clube);
+}
+
+.card-header{
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    padding: 22px 22px;
+    border-bottom: 1px solid var(--borda-suave);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.equipa-identidade h2{
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    color: var(--texto-principal);
+}
+
+.equipa-nome-oficial{
+    font-size: 13px;
+    color: var(--texto-secundario);
+    font-weight: 600;
+    margin-top: 3px;
+}
+
+.posicao-box{
+    text-align: center;
+    background: white;
+    padding: 10px 18px;
+    border-radius: 16px;
+    border: 1px solid var(--borda-suave);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    min-width: 112px;
+}
+
+.posicao-label{
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--texto-secundario);
+    letter-spacing: 1px;
+    display: block;
+}
+
+.posicao-numero{
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--azul-principal);
+    line-height: 1.1;
+}
+
+.posicao-pontos{
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--texto-principal);
+    margin-top: 2px;
+}
+.conteudo{
+    padding: 22px;
+}
+
+.secao{
+    margin-bottom: 26px;
+}
+
+.secao:last-child{
+    margin-bottom: 0;
+}
+
+.secao-titulo{
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--texto-secundario);
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.grid-stats{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.stat-box{
+    background: #f8fafc;
+    border: 1px solid var(--borda-suave);
+    border-radius: 14px;
+    padding: 12px 6px;
+    text-align: center;
+    transition: transform 0.15s ease;
+}
+
+.stat-box:hover{
+    transform: translateY(-2px);
+}
+
+.stat-box.destaque{
+    background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+    border-color: #93c5fd;
+}
+
+.stat-valor{
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--azul-principal);
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-valor.verde{ color: var(--verde); }
+.stat-valor.vermelho{ color: var(--vermelho); }
+.stat-valor.neutro{ color: var(--texto-principal); }
+
+.stat-label{
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--texto-secundario);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+/* CARTÃO MATCHDAY (PRÓXIMO JOGO) */
+.proximo-jogo{
+    background: linear-gradient(145deg, var(--azul-noite) 0%, var(--azul-escuro) 100%);
+    border: 1px solid rgba(255, 209, 0, 0.35);
+    border-radius: 18px;
+    padding: 20px 16px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 8px 20px rgba(0, 43, 92, 0.18);
+}
+
+.jogo-badge{
+    display: inline-block;
+    background: var(--amarelo-clube);
+    color: #0f172a;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.confronto{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.equipa-jogo{
+    font-size: 19px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.vs{
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--amarelo-clube);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 209, 0, 0.3);
+    padding: 4px 9px;
+    border-radius: 8px;
+}
+
+.jogo-meta{
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.jogo-data{
+    font-size: 14px;
+    font-weight: 700;
+    color: #cbd5e1;
+}
+
+.jogo-hora{
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--amarelo-clube);
+}
+
+.jogo-seguinte{
+    background: #f8fafc;
+    border: 1px solid var(--borda-suave);
+    border-radius: 14px;
+    padding: 13px 16px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.js-info{
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--texto-principal);
+}
+
+.js-tag{
+    font-size: 10px;
+    color: var(--azul-principal);
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.js-horario{
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--texto-secundario);
+    background: white;
+    padding: 6px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--borda-suave);
+}
+
+.ultimos5-card{
+    background: #f8fafc;
+    border: 1px solid var(--borda-suave);
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.forma-linha{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--borda-suave);
+}
+
+.forma-badges{
+    display: flex;
+    gap: 6px;
+}
+
+.forma-bolinha{
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 900;
+    color: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.u5-grid{
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    text-align: center;
+}
+
+.u5-item{
+    background: white;
+    padding: 9px 4px;
+    border-radius: 10px;
+    border: 1px solid var(--borda-suave);
+}
+
+.u5-val{
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.u5-lbl{
+    font-size: 9px;
+    color: var(--texto-secundario);
+    font-weight: 800;
+    margin-top: 2px;
+}
+
+.ultimo-destaque{
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 10px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.res-topo{
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    opacity: 0.92;
+    margin-bottom: 8px;
+}
+
+.res-placar-box{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.res-equipa{
+    flex: 1;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.res-score{
+    font-size: 32px;
+    font-weight: 900;
+    padding: 4px 14px;
+    background: rgba(0, 0, 0, 0.16);
+    border-radius: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.lista-resultados{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.item-resultado{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8fafc;
+    border: 1px solid var(--borda-suave);
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    gap: 8px;
+}
+
+.item-data{
+    font-size: 11px;
+    color: var(--texto-secundario);
+    font-weight: 600;
+    min-width: 72px;
+}
+
+.item-equipas{
+    flex: 1;
+    font-weight: 700;
+    text-align: center;
+}
+
+.item-badge{
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-weight: 900;
+    font-size: 12px;
+    min-width: 52px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.tabela-top5{
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--borda-suave);
+    font-size: 13px;
+}
+
+.tabela-top5 th{
+    background: #f1f5f9;
+    color: var(--texto-secundario);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+.tabela-top5 td{
+    padding: 11px 12px;
+    border-top: 1px solid var(--borda-suave);
+}
+
+.tabela-top5 tr.linha-sintrense{
+    background: linear-gradient(90deg, #eff6ff 0%, #dbeafe 100%);
+    color: var(--azul-escuro);
+    font-weight: 800;
+}
+
+.col-pos{ width: 45px; font-weight: 900; }
+.col-pts{ width: 70px; text-align: right; font-weight: 900; }
+
+.btn-zerozero{
+    display: block;
+    text-decoration: none;
+    text-align: center;
+    background: linear-gradient(135deg, var(--azul-principal), var(--azul-escuro));
+    color: white;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 15px;
+    border-radius: 14px;
+    margin-top: 22px;
+    letter-spacing: 0.6px;
+    box-shadow: 0 6px 16px rgba(0, 87, 184, 0.22);
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn-zerozero:hover{
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.footer{
+    text-align: center;
+    padding: 18px;
+    color: var(--texto-secundario);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@media(max-width: 520px){
+    .grid-stats{
+        grid-template-columns: repeat(2, 1fr);
     }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+    .u5-grid{
+        grid-template-columns: repeat(3, 1fr);
     }
-
-    body {
-      background: radial-gradient(circle at top center, var(--bg-grad) 0%, var(--bg-deep) 78%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      padding: 16px;
-      min-height: 100vh;
-      line-height: 1.45;
+    .res-equipa{
+        font-size: 13px;
     }
-
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
+    .res-score{
+        font-size: 26px;
     }
-
-    .card {
-      background: var(--card);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-    }
-
-    /* TOPO CLUBE */
-    .topo {
-      text-align: center;
-      background: linear-gradient(160deg, #0b1830 0%, #142c5c 100%);
-      border-top: 3px solid var(--gold);
-      border-bottom: 1px solid var(--border-gold);
-      padding: 24px 20px;
-    }
-
-    .logo {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 12px;
-    }
-
-    .logo img {
-      width: 88px;
-      height: 88px;
-      object-fit: contain;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
-    }
-
-    .tag-clube {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      color: var(--gold);
-      background: var(--gold-soft);
-      border: 1px solid var(--border-gold);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    h1 {
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-    }
-
-    .subtitulo {
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 500;
-      margin-top: 4px;
-    }
-
-    /* NAVEGAÇÃO SEGMENTADA (SEGMENTED CONTROL PRO) */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: var(--card-inner);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 6px;
-      margin-bottom: 16px;
-    }
-
-    .tab-btn {
-      background: transparent;
-      border: none;
-      border-radius: 12px;
-      padding: 11px 6px;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn .ico {
-      display: block;
-      font-size: 20px;
-      margin-bottom: 4px;
-    }
-
-    .tab-btn:hover {
-      color: var(--text);
-    }
-
-    .tab-btn.ativo {
-      background: linear-gradient(135deg, #facc15, #eab308);
-      color: #050a14;
-      font-weight: 800;
-      box-shadow: 0 4px 14px rgba(250, 204, 21, 0.25);
-    }
-
-    .titulo {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.1px;
-      color: var(--muted);
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .titulo span:last-child {
-      color: var(--gold);
-      font-size: 11px;
-    }
-    /* PRÓXIMO JOGO */
-    .jogo-destaque {
-      background: linear-gradient(180deg, rgba(250, 204, 21, 0.06) 0%, var(--card-inner) 100%);
-      border: 1px solid var(--border-gold);
-      border-radius: 16px;
-      padding: 22px 16px;
-      text-align: center;
-    }
-
-    .jogo-label {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1.4px;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .jogo-vs {
-      font-size: 23px;
-      font-weight: 900;
-      color: var(--gold);
-      margin: 6px 0;
-      letter-spacing: 0.3px;
-    }
-
-    .jogo-info {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      font-size: 13px;
-      color: #e2e8f0;
-      font-weight: 600;
-    }
-
-    .linha-info {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--card-inner);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 15px;
-      margin-bottom: 8px;
-      font-size: 13px;
-    }
-
-    .linha-info:last-child { margin-bottom: 0; }
-    .linha-info span { color: var(--muted); font-weight: 600; }
-    .linha-info strong { color: var(--text); font-weight: 700; text-align: right; }
-
-    /* PLANTEL */
-    .jogador-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--card-inner);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 15px;
-      margin-bottom: 8px;
-      font-size: 14px;
-      font-weight: 700;
-      transition: border-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .jogador-card:last-child { margin-bottom: 0; }
-    .jogador-card:hover {
-      border-color: var(--border-gold);
-      transform: translateX(2px);
-    }
-
-    .badge-pos {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: var(--gold-soft);
-      color: var(--gold);
-      border: 1px solid var(--border-gold);
-    }
-
-    .badge-ca {
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: var(--gold-soft);
-      color: var(--gold);
-      border: 1px solid var(--border-gold);
-    }
-
-    .loading {
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      padding: 16px;
-    }
-
-    .rodape {
-      text-align: center;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      margin-top: 8px;
-      padding-bottom: 16px;
-    }
-  </style>
-
-  <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-    import { getFirestore, getDocs, collection } from "https://gstatic.com";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyBCJOZqbFQRByk6hYyeCrqntyPBHW8pZbA",
-      authDomain: "https://firebaseapp.com",
-      projectId: "rdm-v2-98d5b",
-      storageBucket: "rdm-v2-98d5b.firebasestorage.app",
-      messagingSenderId: "847254286305",
-      appId: "1:847254286305:web:eb5d179fb7ed6e5054eca0"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    window.firebaseDB = getFirestore(app);
-    window.firebaseCollection = collection;
-    window.firebaseGetDocs = getDocs;
-  </script>
+}
+</style>
 </head>
+
 <body>
-  <div class="container">
 
-    <!-- CABEÇALHO SU SINTRENSE -->
-    <div class="card topo">
-      <div class="logo">
-        <img src="logo_sintrense.png" alt="SU Sintrense" onerror="this.style.display='none'">
-      </div>
-      <div><span class="tag-clube">Sport União Sintrense • Formação</span></div>
-      <h1>SU SINTRENSE</h1>
-      <div class="subtitulo">Portal Oficial do Atleta • Época 2026/2027</div>
+<header>
+    <img src="logo.ico" class="logo" alt="Sport União Sintrense">
+    <h1>SINTRENSE SUB-12</h1>
+    <div class="update">
+        Atualizado em: <strong id="atualizacao">A carregar...</strong>
     </div>
+</header>
 
-    <!-- NAVEGAÇÃO POR ABAS -->
-    <div class="tabs">
-      <button class="tab-btn ativo" onclick="mudarAba('jogo', this)">
-        <span class="ico">⚽</span>
-        PRÓXIMO JOGO
-      </button>
-      <button class="tab-btn" onclick="mudarAba('equipa', this)">
-        <span class="ico">👥</span>
-        PLANTEL
-      </button>
-      <button class="tab-btn" onclick="mudarAba('disciplina', this)">
-        <span class="ico">🟨</span>
-        DISCIPLINA
-      </button>
-    </div>
+<nav class="nav-equipas">
+    <a href="#equipa-a" class="nav-btn">↓ EQUIPA A</a>
+    <a href="#equipa-b" class="nav-btn">↓ EQUIPA B</a>
+</nav>
 
-    <!-- ABA 1: PRÓXIMO JOGO -->
-    <div id="aba-jogo">
-      <div class="card">
-        <div class="titulo"><span>⚽ Próximo Compromisso</span><span id="jogoLocalBadge">JORNADA</span></div>
-        <div class="jogo-destaque">
-          <div class="jogo-label">Adversário</div>
-          <div id="jogoAdversario" class="jogo-vs">A carregar...</div>
-          <div id="jogoDataHora" class="jogo-info">📅 --  •  🕒 --</div>
-        </div>
+<main class="container" id="conteudo"></main>
 
-        <div style="margin-top:14px;">
-          <div class="linha-info"><span>📍 Campo / Estádio</span><strong id="jogoEstadio">--</strong></div>
-          <div class="linha-info"><span>👨‍⚖️ Equipa de Arbitragem</span><strong id="jogoArbitro">A aguardar nomeação</strong></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ABA 2: PLANTEL -->
-    <div id="aba-equipa" style="display:none;">
-      <div id="listaPlantel">
-        <div class="card"><div class="loading">A carregar plantel...</div></div>
-      </div>
-    </div>
-
-    <!-- ABA 3: DISCIPLINA -->
-    <div id="aba-disciplina" style="display:none;">
-      <div class="card">
-        <div class="titulo"><span>🟨 Registo Disciplinar</span><span>ÉPOCA</span></div>
-        <div id="listaAmarelos"><div class="loading">A carregar...</div></div>
-      </div>
-    </div>
-
-    <div class="rodape">Sport União Sintrense • Portal do Atleta</div>
-
-  </div>
-  <script>
-    function mudarAba(nome, botao) {
-      document.getElementById("aba-jogo").style.display = nome === "jogo" ? "block" : "none";
-      document.getElementById("aba-equipa").style.display = nome === "equipa" ? "block" : "none";
-      document.getElementById("aba-disciplina").style.display = nome === "disciplina" ? "block" : "none";
-
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("ativo"));
-      botao.classList.add("ativo");
+<footer class="footer">
+    Sport União Sintrense • Época 2026/2027
+</footer>
+<script>
+function formatarData(dataISO){
+    if(!dataISO) return "";
+    const partes = dataISO.split("-");
+    if(partes.length === 3){
+        return `${partes.at(2)}/${partes.at(1)}/${partes.at(0)}`;
     }
+    return dataISO;
+}
 
-    async function carregarJogoSintrense() {
-      try {
-        let resp = await fetch("sintrense_data.json?t=" + Date.now());
-        if (!resp.ok) {
-          resp = await fetch("dashboard_data.json?t=" + Date.now());
+function analisarJogo(jogo){
+    let cor = "#64748b";
+    let corTexto = "#ffffff";
+    let estado = "RESULTADO";
+
+    try{
+        const partes = jogo.resultado.split("-");
+        const golosCasa = parseInt(partes.at(0), 10);
+        const golosFora = parseInt(partes.at(1), 10);
+        const sintrenseEmCasa = jogo.casa.toLowerCase().includes("sintrense");
+
+        const golosSintrense = sintrenseEmCasa ? golosCasa : golosFora;
+        const golosAdversario = sintrenseEmCasa ? golosFora : golosCasa;
+
+        if(golosSintrense > golosAdversario){
+            cor = "#16a34a";
+            estado = "VITÓRIA";
+        } else if(golosSintrense < golosAdversario){
+            cor = "#dc2626";
+            estado = "DERROTA";
+        } else {
+            cor = "#eab308";
+            corTexto = "#1e293b";
+            estado = "EMPATE";
         }
-        const data = await resp.json();
+    }catch(e){}
 
-        const info = data.sintrense || data.seniores || {};
-        const jogo = info.proximo_jogo || {};
-        const adv = info.proximo_adversario?.nome || data.dashboard?.adversario?.nome || "--";
+    return { cor, corTexto, estado };
+}
 
-        document.getElementById("jogoAdversario").innerText = adv;
-        document.getElementById("jogoDataHora").innerText = `📅 ${jogo.data || "--"}  •  🕒 ${jogo.hora || "--"}`;
-        document.getElementById("jogoEstadio").innerText = jogo.estadio || "--";
-        document.getElementById("jogoArbitro").innerText = jogo.arbitro || "A aguardar nomeação";
+function renderizarForma(forma){
+    if(!forma) return "";
+    return forma.split("").map(letra => {
+        let bg = "#64748b";
+        let txt = "#ffffff";
+        if(letra === "V") bg = "#16a34a";
+        else if(letra === "D") bg = "#dc2626";
+        else if(letra === "E"){ bg = "#eab308"; txt = "#1e293b"; }
+        return `<span class="forma-bolinha" style="background:${bg};color:${txt}">${letra}</span>`;
+    }).join("");
+}
 
-        const ehCasa = (jogo.casa || "").toUpperCase().includes("SINTRENSE");
-        document.getElementById("jogoLocalBadge").innerText = ehCasa ? "🏠 EM CASA" : "✈️ FORA";
+function criarCardEquipa(dadosEquipa, tituloCartao, idAncora, classeCartao, linkZeroZero){
+    const resultados = dadosEquipa.ultimosResultados || [];
+    const jogoMaisRecente = resultados.at(0);
+    const historicoRestante = resultados.slice(1);
 
-        const listaCartoes = info.cartoes?.ranking || [];
-        let htmlCartoes = "";
-        listaCartoes.forEach(j => {
-          htmlCartoes += `
-            <div class="linha-info">
-              <strong style="color:var(--text); text-align:left;">${j.nome}</strong>
-              <span class="badge-ca">🟨 ${j.cartoes}</span>
+    let htmlUltimoResultado = "";
+    if(jogoMaisRecente){
+        const analise = analisarJogo(jogoMaisRecente);
+        htmlUltimoResultado = `
+            <div class="ultimo-destaque" style="background:${analise.cor};color:${analise.corTexto}">
+                <div class="res-topo">${analise.estado} • ${formatarData(jogoMaisRecente.data)}</div>
+                <div class="res-placar-box">
+                    <div class="res-equipa">${jogoMaisRecente.casa}</div>
+                    <div class="res-score">${jogoMaisRecente.resultado}</div>
+                    <div class="res-equipa">${jogoMaisRecente.fora}</div>
+                </div>
             </div>
-          `;
-        });
-        document.getElementById("listaAmarelos").innerHTML =
-          htmlCartoes || `<div class="loading">Sem cartões registados na equipa.</div>`;
-      } catch (err) {
-        console.error("Erro ao carregar dados:", err);
-        document.getElementById("jogoAdversario").innerText = "Sem jogo agendado";
-      }
+        `;
     }
 
-    async function carregarPlantelSintrense() {
-      try {
-        const grupos = {
-          GR: { titulo: "🧤 Guarda-Redes", lista: [] },
-          DEF: { titulo: "🛡️ Defesas", lista: [] },
-          MED: { titulo: "⚙️ Médios", lista: [] },
-          AV: { titulo: "⚡ Avançados", lista: [] }
-        };
-
-        let snap = await window.firebaseGetDocs(
-          window.firebaseCollection(window.firebaseDB, "plantel_sintrense")
-        );
-        if (snap.empty) {
-          snap = await window.firebaseGetDocs(
-            window.firebaseCollection(window.firebaseDB, "plantel")
-          );
-        }
-
-        snap.forEach(doc => {
-          const j = doc.data();
-          if (grupos[j.posicao]) {
-            grupos[j.posicao].lista.push(j);
-          }
-        });
-
-        let html = "";
-        Object.values(grupos).forEach(g => {
-          if (g.lista.length === 0) return;
-          html += `<div class="card"><div class="titulo"><span>${g.titulo}</span><span>${g.lista.length}</span></div>`;
-          g.lista.forEach(j => {
-            html += `
-              <div class="jogador-card">
-                <span>${j.nome}</span>
-                <span class="badge-pos">${j.posicao}</span>
-              </div>
+    let htmlHistorico = "";
+    if(historicoRestante.length > 0){
+        const itens = historicoRestante.map(j => {
+            const analise = analisarJogo(j);
+            return `
+                <div class="item-resultado">
+                    <span class="item-data">${formatarData(j.data)}</span>
+                    <span class="item-equipas">${j.casa} vs ${j.fora}</span>
+                    <span class="item-badge" style="background:${analise.cor};color:${analise.corTexto}">${j.resultado}</span>
+                </div>
             `;
-          });
-          html += `</div>`;
-        });
-
-        document.getElementById("listaPlantel").innerHTML =
-          html || `<div class="card"><div class="loading">Plantel ainda sem jogadores registados.</div></div>`;
-      } catch (err) {
-        console.error("Erro Firebase:", err);
-      }
+        }).join("");
+        htmlHistorico = `<div class="lista-resultados">${itens}</div>`;
     }
 
-    carregarJogoSintrense();
-    carregarPlantelSintrense();
-  </script>
+    let htmlUltimos5 = "";
+    if(dadosEquipa.ultimos5 || dadosEquipa.forma){
+        const u5 = dadosEquipa.ultimos5 || {};
+        htmlUltimos5 = `
+            <div class="secao">
+                <div class="secao-titulo">Rendimento Recente (Últimos 5)</div>
+                <div class="ultimos5-card">
+                    ${dadosEquipa.forma ? `
+                    <div class="forma-linha">
+                        <span style="font-size:12px;font-weight:700;color:#64748b;">SEQUÊNCIA DE FORMA</span>
+                        <div class="forma-badges">${renderizarForma(dadosEquipa.forma)}</div>
+                    </div>` : ""}
+                    ${dadosEquipa.ultimos5 ? `
+                    <div class="u5-grid">
+                        <div class="u5-item">
+                            <div class="u5-val" style="color:var(--verde)">${u5.vitorias}</div>
+                            <div class="u5-lbl">VITÓRIAS</div>
+                        </div>
+                        <div class="u5-item">
+                            <div class="u5-val">${u5.empates}</div>
+                            <div class="u5-lbl">EMPATES</div>
+                        </div>
+                        <div class="u5-item">
+                            <div class="u5-val" style="color:var(--vermelho)">${u5.derrotas}</div>
+                            <div class="u5-lbl">DERROTAS</div>
+                        </div>
+                        <div class="u5-item">
+                            <div class="u5-val" style="color:var(--azul-principal)">${u5.golosMarcados}</div>
+                            <div class="u5-lbl">GOLOS M.</div>
+                        </div>
+                        <div class="u5-item">
+                            <div class="u5-val" style="color:var(--azul-principal)">${u5.golosSofridos}</div>
+                            <div class="u5-lbl">GOLOS S.</div>
+                        </div>
+                    </div>` : ""}
+                </div>
+            </div>
+        `;
+    }
+
+    let htmlTop5 = "";
+    if(dadosEquipa.top5 && dadosEquipa.top5.length > 0){
+        const linhas = dadosEquipa.top5.map(linha => {
+            const isSintrense = linha.equipa.toLowerCase().includes("sintrense");
+            return `
+                <tr class="${isSintrense ? "linha-sintrense" : ""}">
+                    <td class="col-pos">${linha.posicao}º</td>
+                    <td>${linha.equipa}</td>
+                    <td class="col-pts">${linha.pontos} pts</td>
+                </tr>
+            `;
+        }).join("");
+
+        htmlTop5 = `
+            <div class="secao">
+                <div class="secao-titulo">Classificação Top 5</div>
+                <table class="tabela-top5">
+                    <thead>
+                        <tr>
+                            <th>POS</th>
+                            <th>EQUIPA</th>
+                            <th style="text-align:right">PONTOS</th>
+                        </tr>
+                    </thead>
+                    <tbody>${linhas}</tbody>
+                </table>
+            </div>
+        `;
+    }
+
+  const cardHTML = `
+    <section id="${idAncora}" class="card ${classeCartao}">
+        <div class="card-header">
+            <div class="equipa-identidade">
+                <h2>${tituloCartao}</h2>
+                <div class="equipa-nome-oficial">${dadosEquipa.equipa} • ${dadosEquipa.jogos} Jogos Disputados</div>
+            </div>
+            <div class="posicao-box">
+                <span class="posicao-label">CLASSIFICAÇÃO</span>
+                <div class="posicao-numero">${dadosEquipa.posicao}º</div>
+                <div class="posicao-pontos">${dadosEquipa.pontos} Pontos</div>
+            </div>
+        </div>
+
+        <div class="conteudo">
+            <div class="secao">
+                <div class="secao-titulo">Resumo da Época</div>
+                <div class="grid-stats">
+                    <div class="stat-box destaque">
+                        <div class="stat-valor">${dadosEquipa.pontos}</div>
+                        <div class="stat-label">Pontos</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-valor neutro">${dadosEquipa.jogos}</div>
+                        <div class="stat-label">Jogos</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-valor verde">${dadosEquipa.vitorias}</div>
+                        <div class="stat-label">Vitórias</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-valor neutro">${dadosEquipa.empates}</div>
+                        <div class="stat-label">Empates</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-valor vermelho">${dadosEquipa.derrotas}</div>
+                        <div class="stat-label">Derrotas</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-valor">${dadosEquipa.golosMarcados}</div>
+                        <div class="stat-label">G. Marcados</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-valor">${dadosEquipa.golosSofridos}</div>
+                        <div class="stat-label">G. Sofridos</div>
+                    </div>
+                    <div class="stat-box destaque">
+                        <div class="stat-valor">${dadosEquipa.diferenca}</div>
+                        <div class="stat-label">Diferença</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="secao">
+                <div class="secao-titulo">Agenda de Jogos</div>
+                <div class="proximo-jogo">
+                    <span class="jogo-badge">PRÓXIMO JOGO</span>
+                    <div class="confronto">
+                        <span class="equipa-jogo">${dadosEquipa.proximoJogo.casa}</span>
+                        <span class="vs">VS</span>
+                        <span class="equipa-jogo">${dadosEquipa.proximoJogo.fora}</span>
+                    </div>
+                    <div class="jogo-meta">
+                        <span class="jogo-data">${formatarData(dadosEquipa.proximoJogo.data)}</span>
+                        <span class="jogo-hora">${dadosEquipa.proximoJogo.hora}</span>
+                    </div>
+                </div>
+
+                ${dadosEquipa.jogoSeguinte ? `
+                <div class="jogo-seguinte">
+                    <div class="js-info">
+                        <span class="js-tag">JOGO SEGUINTE</span>
+                        ${dadosEquipa.jogoSeguinte.casa} vs ${dadosEquipa.jogoSeguinte.fora}
+                    </div>
+                    <div class="js-horario">
+                        ${formatarData(dadosEquipa.jogoSeguinte.data)} • ${dadosEquipa.jogoSeguinte.hora}
+                    </div>
+                </div>` : ""}
+            </div>
+
+            ${htmlUltimos5}
+
+            <div class="secao">
+                <div class="secao-titulo">Resultados Anteriores (${resultados.length})</div>
+                ${htmlUltimoResultado}
+                ${htmlHistorico}
+            </div>
+
+            ${htmlTop5}
+
+            <a href="${linkZeroZero}" target="_blank" rel="noopener noreferrer" class="btn-zerozero">
+                VER CLASSIFICAÇÃO COMPLETA NO ZEROZERO ↗
+            </a>
+        </div>
+    </section>
+    `;
+
+    document.getElementById("conteudo").innerHTML += cardHTML;
+}
+
+async function iniciar(){
+    try{
+        const resposta = await fetch("dados.json?t=" + Date.now());
+        if(!resposta.ok) throw new Error("Erro HTTP");
+        const dados = await resposta.json();
+
+        document.getElementById("atualizacao").textContent = dados.ultimaAtualizacao;
+
+        criarCardEquipa(
+            dados.sintrenseA,
+            "EQUIPA A",
+            "equipa-a",
+            "card-a",
+            "https://zerozero.pt"
+        );
+
+        criarCardEquipa(
+            dados.sintrenseB,
+            "EQUIPA B",
+            "equipa-b",
+            "card-b",
+            "https://zerozero.pt"
+        );
+    }catch(erro){
+        document.getElementById("atualizacao").textContent = "Indisponível";
+        document.getElementById("conteudo").innerHTML = `
+            <div class="card" style="padding:30px;text-align:center;color:#dc2626;font-weight:bold;">
+                Não foi possível carregar o ficheiro dados.json.<br>
+                <span style="font-size:13px;color:#64748b;font-weight:normal;">Verifica se o ficheiro está na mesma pasta e a correr num servidor web.</span>
+            </div>
+        `;
+    }
+}
+
+iniciar();
+</script>
+
 </body>
 </html>
